@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Notes From My Heart</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffe6f9, #f5faff);
+      color: #333;
+    }
+
+    section {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background: #fff;
+      text-align: center;
+    }
+
+    h1, h2 { margin: 10px 0; color: #a747b7; }
+    p { margin: 6px 0; }
+
+    /* Flip card base */
+    .flip-card {
+      perspective: 1000px;
+      width: 100%;
+      height: 100px;
+      max-width: 400px;
+      margin: 20px auto;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .flip-front { background: #ffe8fb; }
+    .flip-back { background: #f5c3f7; transform: rotateY(180deg); }
+
+    /* Notes */
+    .notes-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 10px;
+    }
+    .note { min-height: 100px; }
+    .note .flip-front { 
+      font-size: 1.3em;
+      padding: 30px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100px;
+    }
+    .note .flip-back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+    }
+    .note.yellow .flip-front { background: #fffca6; }
+    .note.purple .flip-front { background: #e5cafc; }
+    .note.blue .flip-front { background: #cfeafd; }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* Music Player */
+    .player {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cover {
+      width: 120px;
+      height: 120px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .song-title { font-weight: bold; margin-bottom: 8px; }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .play-btn {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff75a0, #ff9ad5);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .progress {
+      width: 200px;
+      height: 6px;
+      background: #eee;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: #a747b7;
+      transition: width 0.2s;
+    }
+
+    /* Game */
+    .game-btn {
+      border: none;
+      background: #fc477e;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 16px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .game-popup {
+      display: none;
+      margin-top: 15px;
+      text-align: center; /* Center the score, timer, and message */
+    }
+    .game-area {
+      width: 250px; height: 300px;
+      margin: 10px auto;
+      background: #fff;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #ffb6d9;
+    }
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      cursor: pointer;
+      animation: fall linear;
+    }
+    #musicSection {
+      display: flex;
+      margin-top: 20px;
+      overflow-x: auto;
+      gap: 20px;
+    }
+    @keyframes fall {
+      from { top: -30px; }
+      to { top: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <section class="header">
+    <h1>Heyy, Teerak!</h1>
+    <p>See what I have made for youu</p>
+  </section>
+
+  <!-- Letter -->
+  <section>
+    <h2>My Letter 💌</h2>
+    <div class="flip-card" id="letterCard">
+      <div class="flip-inner">
+        <div class="flip-front">
+        <img src="https://placehold.co/100x100/FFC0CB/fff?text=Letter" alt="">
+          <p>Click to open 💌</p>
+        </div>
+        <div class="flip-back">
+         <h3>Dear Teerak</h3>
+          <p>I want to offer my sincerest apologies...<br>Anyways, here is a gift for you 💝</p>
+          <p><b>With all my love,<br>Madam Ji</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notes -->
+  <section>
+    <h2>Little Notes ❤</h2>
+    <div class="notes-container">
+      <div class="flip-card note yellow">
+        <div class="flip-inner">
+          <div class="flip-front">You make every day brighter ☀</div>
+          <div class="flip-back">Because you are my sunshine 🌞</div>
+        </div>
+      </div>
+      <div class="flip-card note purple">
+        <div class="flip-inner">
+          <div class="flip-front">You're my favorite person 💕</div>
+          <div class="flip-back">Forever and always 💖</div>
+        </div>
+      </div>
+      <div class="flip-card note blue">
+        <div class="flip-inner">
+          <div class="flip-front">I promise to do better ✨</div>
+          <div class="flip-back">Thank you for staying with me 💫</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Music Player -->
+  <section >
+    <h2>Playlist For You 🎵</h2>
+    <div id="musicSection">
+    <div class="player" data-player-id="1">
+      <div class="cover"><img src="img1.jpg" alt="Cover"></div>
+      <div class="song-title">Dil Ka Jo Haal Hai 🍃</div>
+      <div class="controls">
+        <button class="play-btn">▶</button>
+        <div class="progress"><div class="progress-bar"></div></div>
+      </div>
+      <audio src="M2.mp3"></audio>
+    </div>
+    <div class="player" data-player-id="2">
+      <div class="cover"><img src="img2.jpg" alt="Cover"></div>
+      <div class="song-title">If the world was ending 🍃</div>
+      <div class="controls">
+        <button class="play-btn">▶</button>
+        <div class="progress"><div class="progress-bar"></div></div>
+      </div>
+      <audio src="m1.mp3"></audio>
+    </div>
+    <div class="player" data-player-id="3">
+      <div class="cover"><img src="img3.jpg" alt="Cover"></div>
+      <div class="song-title">AAJ PHIR TUMPE PYAAR AAYA  🍃</div>
+      <div class="controls">
+        <button class="play-btn">▶</button>
+        <div class="progress"><div class="progress-bar"></div></div>
+      </div>
+      <audio src="Aaj_Phir_Tumpe_Pyaar_Aaya_Hai_Full_(getmp3.pro).mp3"></audio>
+    </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section>
+    <h2>Special Moments ✨</h2>
+    <div class="gallery">
+      <img src="img1.jpg" alt="">
+      <img src="img2.jpg" alt="">
+      <img src="img3.jpg" alt="">
+      <img src="img4.jpg" alt="">
+    </div>
+  </section>
+
+  <!-- Game -->
+  <section>
+    <h2>Play a Game 🎮</h2>
+    <p>Catch 10 hearts in 30s!</p>
+    <button class="game-btn">Play</button>
+    <div class="game-popup" id="game">
+      <p>Score: <span id="score">0</span>/10 | Time: <span id="timer">30</span>s</p>
+      <div class="game-area" id="gameArea"></div>
+      <p id="gameMsg"></p>
+    </div>
+  </section>
+
+  <script>
+    // Flip cards
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+    });
+
+    // Music Players
+    document.querySelectorAll('.player').forEach(player => {
+      const audio = player.querySelector('audio');
+      const playBtn = player.querySelector('.play-btn');
+      const progressBar = player.querySelector('.progress-bar');
+      let playing = false;
+
+      playBtn.onclick = () => {
+        // Pause all other players
+        document.querySelectorAll('.player').forEach(otherPlayer => {
+          if (otherPlayer !== player) {
+            const otherAudio = otherPlayer.querySelector('audio');
+            const otherBtn = otherPlayer.querySelector('.play-btn');
+            otherAudio.pause();
+            otherBtn.textContent = "▶";
+          }
+        });
+
+        if (playing) {
+          audio.pause();
+          playBtn.textContent = "▶";
+        } else {
+          audio.play();
+          playBtn.textContent = "⏸";
+        }
+        playing = !playing;
+      };
+
+      audio.ontimeupdate = () => {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progressBar.style.width = percent + "%";
+      };
+
+      audio.onended = () => {
+        playing = false;
+        playBtn.textContent = "▶";
+        progressBar.style.width = "0%";
+      };
+    });
+
+    // Game
+    const playGameBtn = document.querySelector('.game-btn');
+    const gamePopup = document.getElementById('game');
+    const gameArea = document.getElementById('gameArea');
+    let score = 0, time = 30, timerInterval;
+
+    playGameBtn.onclick = () => {
+      gamePopup.style.display = 'block';
+      score = 0; time = 30;
+      document.getElementById('score').textContent = score;
+      document.getElementById('timer').textContent = time;
+      document.getElementById('gameMsg').textContent = "";
+      gameArea.innerHTML = "";
+      startGame();
+    };
+
+    function startGame() {
+      timerInterval = setInterval(() => {
+        time--;
+        document.getElementById('timer').textContent = time;
+        if (time <= 0) endGame();
+      }, 1000);
+      spawnHearts();
+    }
+
+    function spawnHearts() {
+      const spawn = setInterval(() => {
+        if (time <= 0) {
+          clearInterval(spawn);
+          return;
+        }
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = "❤️";
+        heart.style.left = Math.random() * 220 + "px";
+        heart.style.animationDuration = (2 + Math.random() * 2) + "s";
+        heart.onclick = () => {
+          score++;
+          document.getElementById('score').textContent = score;
+          heart.remove();
+        };
+        gameArea.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 700);
+    }
+
+    function endGame() {
+      clearInterval(timerInterval);
+      gameArea.innerHTML = "";
+      if (score >= 10) {
+        document.getElementById('gameMsg').textContent = "🎉 You unlocked my heart! 💖";
+      } else {
+        document.getElementById('gameMsg').textContent = "😢 Try again, my love!";
+      }
+    }
+  </script>
+</body>
+</html>
